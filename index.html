@@ -73,7 +73,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:.7}
     marca: '',                      // nome da sua empresa (aparece acima do cartão). Vazio = não mostra.
     whatsapp: '',                   // DDI + DDD + número, só dígitos. Ex.: '5511999999999'
     scriptUrl: 'https://script.google.com/macros/s/AKfycbwGh485jH5Yd_bgnTwtCEhNlnw71p9YEtIXvzU_XHzUmLnGF9zkOISs7RPmpJq8dLOh/exec',                  // URL do Google Apps Script (planilha). Vazio = modo demonstração.
-    pixelId: '',                    // ID do Pixel/Dataset da Meta. Vazio = sem Pixel.
+    pixelId: '3898958340270165',                    // ID do Pixel/Dataset da Meta. Vazio = sem Pixel.
     politicaUrl: '',                // link da sua Política de Privacidade
     desqualifica: ['Até R$ 20.000,00'] // faixas de faturamento que vão pra tela "ainda não é o momento"
   };
@@ -109,7 +109,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:.7}
   /* ---- Pixel: só carrega depois do clique de início (aceite) ---- */
   let pixelOn = false;
   function pixel(){
-    if (pixelOn || !CONFIG.pixelId || !st.consent) return;
+    if (pixelOn || !CONFIG.pixelId) return;
     pixelOn = true;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', CONFIG.pixelId); fbq('track','PageView');
@@ -232,7 +232,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:.7}
     const ps = passos(); ir(ps[ps.indexOf(t) + 1]);
   }
   $('voltar').onclick = () => ir(anterior(st.tela));
-  if (st.consent) pixel();
+  pixel();
   render(); enviar();
 }
 </script>
