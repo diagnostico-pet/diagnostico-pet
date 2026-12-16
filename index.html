@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diagnóstico mercado pet</title>
+<meta name="claude:search" content="Formulário de diagnóstico em etapas para donos de empresas do mercado pet (pet shop, banho e tosa, alimentação natural, clínica, creche) interessados em anúncios no Instagram e Facebook. A pessoa responde uma pergunta por tela, com barra de progresso, e no final envia uma mensagem pronta pelo WhatsApp. Visual minimalista em preto e branco, com linhas finas e uma pergunta por tela, no estilo de um quiz de captação de leads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#0b0b0c,#f4f4f2);--mute:light-dark(#6b6b70,#9a9a9f);--line:light-dark(#e6e6e8,#26262a);--hover:light-dark(#f6f6f7,#151517);--btn:light-dark(#0b0b0c,#f4f4f2);--btn-ink:light-dark(#fff,#0b0b0c)}
+:root[data-theme]{color-scheme:light}
+.sug{display:none;border-bottom:1px solid var(--line)}.sug.on{display:block}
+.sug button{display:flex;justify-content:space-between;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;cursor:pointer}
+.sug button:last-child{border-bottom:0}.sug button:hover{background:var(--hover)}.sug small{color:var(--mute)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px));-webkit-font-smoothing:antialiased}
+#vbsx{max-width:520px;margin:6vh auto 0}
+.marca{font-weight:600;font-size:15px;letter-spacing:-.01em;margin:0 0 40px}
+.marca:empty{display:none}
+.cartao{background:none;padding:0}
+.barra{height:2px;background:var(--line);margin-bottom:32px}
+.barra i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s ease}
+.etapa{color:var(--mute);font-size:13px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;font-weight:600}
+h1.q{font-size:clamp(23px,5.4vw,28px);letter-spacing:-.02em;margin-bottom:22px}
+p{margin:0 0 16px;color:var(--mute)}
+ul.lista{list-style:none;padding:0;margin:28px 0 8px;border-top:1px solid var(--line)}
+ul.lista li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:12px;align-items:center}
+ul.lista li::before{content:"\2713";flex:none;width:22px;height:22px;border-radius:50%;background:#22c55e;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+input,textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;outline:none}
+input:focus,textarea:focus{border-bottom-color:var(--ink)}
+textarea{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;resize:vertical}
+textarea:focus{border-color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.7}
+.opcoes{display:grid;border-top:1px solid var(--line)}
+.op{width:100%;min-height:54px;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px 14px 32px;cursor:pointer;position:relative}
+.op::before{content:"";position:absolute;left:4px;top:50%;width:14px;height:14px;margin-top:-7px;border:1px solid var(--mute);border-radius:50%}
+.op:hover{background:var(--hover)}
+.op.sel::before{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+.op.sel{font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:28px;border:0;border-radius:10px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{opacity:.88}
+.btn:focus-visible,.op:focus-visible,.voltar:focus-visible,.link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.erro{color:#c4321b;font-size:14px;min-height:20px;margin:10px 0 0}
+.voltar,.link{background:none;border:0;font:inherit;font-size:14px;color:var(--mute);cursor:pointer;padding:12px 0;min-height:44px}
+.link{text-decoration:underline;text-underline-offset:3px}
+.voltar{display:block;margin:4px 0 0}
+.voltar[hidden]{display:none}
+.mini{font-size:13px;line-height:1.5;color:var(--mute);margin:20px 0 0}
+.mini a{color:inherit}
+.aviso{font-size:13px;color:var(--mute);margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<div id="vbsx">
+  <p class="marca" id="marca"></p>
+  <main class="cartao" aria-live="polite">
+    <div class="barra" id="barraWrap" hidden><i id="barra"></i></div>
+    <div id="tela"></div>
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="voltar" id="voltar" type="button" hidden>← Voltar</button>
+  </main>
+</div>
+<script>
+{
+  /* ===== CONFIGURAÇÃO: troque só estes valores ===== */
+  const CONFIG = {
+    marca: '',                      // nome da sua empresa (aparece acima do cartão). Vazio = não mostra.
+    whatsapp: '',                   // DDI + DDD + número, só dígitos. Ex.: '5511999999999'
+    scriptUrl: '',                  // URL do Google Apps Script (planilha). Vazio = modo demonstração.
+    pixelId: '',                    // ID do Pixel/Dataset da Meta. Vazio = sem Pixel.
+    politicaUrl: '',                // link da sua Política de Privacidade
+    desqualifica: ['Até R$ 20.000,00'] // faixas de faturamento que vão pra tela "ainda não é o momento"
+  };
+  /* ================================================== */
+
+  const tipos = ['Pet shop','Banho e tosa','Alimentação natural ou petiscos','Clínica ou hospital veterinário','Creche, hotel ou adestramento','Outro negócio pet'];
+  const faturamentos = ['Acima de R$ 200.000,00','De R$ 80.000,00 a R$ 200.000,00','De R$ 40.000,00 a R$ 80.000,00','De R$ 20.000,00 a R$ 40.000,00','Até R$ 20.000,00'];
+  const prazos = ['Imediatamente','Nos próximos 15 dias','Nos próximos 30 dias','Ainda estou pesquisando'];
+  const investimentos = ['Ainda não invisto','Só impulsiono publicações','Até R$ 1.000 por mês','De R$ 1.000 a R$ 3.000 por mês','Acima de R$ 3.000 por mês'];
+  const experiencias = ['Não trouxeram cliente, perdi dinheiro','Trazem alguns clientes, mas quero mais','Funcionam bem, quero crescer'];
+  const UFS = [['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+  const norm = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const achaUF = v => { const n = norm(v); return UFS.find(([s,nm]) => norm(nm) === n || s.toLowerCase() === n); };
+  const ordem = ['nome','whatsapp','instagram','estado','tipo','faturamento','prazo','investimento','experiencia','motivacao'];
+  // quem ainda não investe ou só impulsiona não vê a pergunta sobre como foram os anúncios
+  const pulaExp = () => ['Ainda não invisto','Só impulsiono publicações'].includes(st.d.investimento);
+  const passos = () => ordem.filter(t => t !== 'experiencia' || !pulaExp());
+  const KEY = 'diag-pet-v1';
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const qs = new URLSearchParams(location.search);
+  const novo = () => ({id: Math.random().toString(36).slice(2,8).toUpperCase(), tela:'inicio', d:{}, consent:false,
+    utm:{utm_source:qs.get('utm_source')||'',utm_medium:qs.get('utm_medium')||'',utm_campaign:qs.get('utm_campaign')||'',utm_content:qs.get('utm_content')||''}});
+  let st;
+  try { st = JSON.parse(localStorage.getItem(KEY)) || novo(); } catch { st = novo(); }
+  if (!st || !st.d || !st.id) st = novo();
+  const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+
+  $('marca').textContent = CONFIG.marca;
+  if (!CONFIG.scriptUrl) console.warn('Formulário sem planilha configurada: as respostas não estão sendo salvas.');
+
+  /* ---- Pixel: só carrega depois do clique de início (aceite) ---- */
+  let pixelOn = false;
+  function pixel(){
+    if (pixelOn || !CONFIG.pixelId || !st.consent) return;
+    pixelOn = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.pixelId); fbq('track','PageView');
+  }
+  const evento = (tipo, nome, extra, idEv) => { if (pixelOn && typeof fbq === 'function') fbq(tipo, nome, extra || {}, {eventID: idEv}); };
+
+  /* ---- Envio para a planilha, etapa por etapa, com fila e nova tentativa ---- */
+  let fila = []; try { fila = JSON.parse(localStorage.getItem(KEY+'-fila')) || []; } catch {}
+  let enviando = false;
+  async function enviar(){
+    if (enviando || !fila.length || !CONFIG.scriptUrl) return;
+    enviando = true;
+    try {
+      while (fila.length) {
+        await fetch(CONFIG.scriptUrl, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body: JSON.stringify(fila[0]), keepalive:true});
+        fila.shift(); try { localStorage.setItem(KEY+'-fila', JSON.stringify(fila)); } catch {}
+      }
+    } catch { setTimeout(enviar, 3000); }
+    finally { enviando = false; }
+  }
+  function registrar(etapa, valor){
+    fila.push({id: st.id, etapa, valor, origem: location.hostname || 'site', ...st.utm, quando: new Date().toLocaleString('pt-BR')});
+    try { localStorage.setItem(KEY+'-fila', JSON.stringify(fila)); } catch {}
+    enviar();
+  }
+  addEventListener('online', enviar);
+
+  /* ---- Mensagem do WhatsApp: já identifica o lead ---- */
+  function linkZap(qualificado){
+    const d = st.d, nome = (d.nome||'').split(' ')[0];
+    const linhas = qualificado ? [
+      `Olá! Sou ${nome}, preenchi o diagnóstico. Meu código é ${st.id}.`,
+      'Aguardo a análise das minhas redes sociais pra poder anunciar com vocês.'
+    ] : [
+      `Olá! Sou ${nome}, do ${d.instagram} (${d.tipo}).`,
+      'Respondi o formulário e gostaria de saber se vocês têm alguma opção para o meu momento.',
+      `Código: ${st.id}`
+    ];
+    return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(linhas.filter(Boolean).join('\n'));
+  }
+  const zapTexto = () => { const n = CONFIG.whatsapp.replace(/^55/,''); return n.length >= 10 ? `(${n.slice(0,2)}) ${n.slice(2,-4)}-${n.slice(-4)}` : ''; };
+
+  /* ---- Telas ---- */
+  const campo = (tipo, ph, extra) => `<input id="resp" type="${tipo}" placeholder="${ph}" ${extra||''} value="${esc(st.d[st.tela]||'')}">`;
+  const opcoes = itens => `<div class="opcoes" role="group">${itens.map(v => `<button type="button" class="op${st.d[st.tela]===v?' sel':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`;
+  const cab = (_, t, sub) => { const ps = passos(), n = ps.indexOf(st.tela) + 1, T = ps.length; return `<p class="etapa">Pergunta ${n} de ${T}${n===T?' · opcional':''}</p><h1 class="q">${t}</h1>${sub?`<p>${sub}</p>`:''}`; };
+  const btn = t => `<button class="btn" id="ok" type="button">${t}</button>`;
+  const politica = CONFIG.politicaUrl ? `<a href="${esc(CONFIG.politicaUrl)}" target="_blank" rel="noopener">Política de Privacidade</a>` : 'Política de Privacidade';
+
+  const telas = {
+    inicio: () => `<h1>Quer mais clientes no seu negócio pet?</h1>
+      <p>Responda rapidinho e veja como a gente pode te ajudar a vender mais.</p>
+      <ul class="lista"><li><span><b>Mais clientes</b> chegando no seu WhatsApp todo mês</span></li><li><span><b>Sua marca conhecida</b> por quem mora perto</span></li><li><span><b>Lembrada</b> na hora que o tutor precisa comprar</span></li></ul>
+      ${btn('Continuar →')}`,
+    nome: () => cab(1,'Qual é o seu nome?') + campo('text','Ex.: Ana ou Ana Oliveira','autocomplete="name" maxlength="80"') + btn('Continuar →'),
+    whatsapp: () => cab(2,'Qual é o seu WhatsApp?','Com DDD. É por ele que vamos falar com você.') + campo('tel','(11) 99999-9999','autocomplete="tel" inputmode="tel" maxlength="20"') + btn('Continuar →'),
+    instagram: () => cab(3,'Qual é o Instagram do seu negócio?') + campo('text','Ex.: @meupetshop','autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="31"') + btn('Continuar →'),
+    estado: () => cab(0,'Em qual estado fica o seu negócio?') + campo('text','Comece a digitar. Ex.: Rio Grande do Sul','autocomplete="off" autocapitalize="words" maxlength="40"') + '<div id="sug" class="sug" role="listbox"></div>' + btn('Continuar →'),
+    tipo: () => cab(4,'Qual é o seu tipo de negócio?') + opcoes(tipos) + btn('Continuar →'),
+    faturamento: () => cab(5,'Quanto o seu negócio fatura por mês, em média?','Só pra entendermos o tamanho da operação.') + opcoes(faturamentos) + btn('Continuar →'),
+    prazo: () => cab(6,'Quando você quer começar a anunciar com estratégia?') + opcoes(prazos) + btn('Continuar →'),
+    investimento: () => cab(7,'Quanto você investe hoje em anúncios?') + opcoes(investimentos) + btn('Continuar →'),
+    experiencia: () => cab(8,'Como foram seus anúncios até agora?') + opcoes(experiencias) + btn('Continuar →'),
+    motivacao: () => cab(9,'Qual é o seu principal desafio hoje?','Ex.: "o movimento cai no meio da semana" ou "quero vender em outras cidades".') + `<textarea id="resp" rows="4" maxlength="600" placeholder="Escreva aqui, se quiser">${esc(st.d.motivacao||'')}</textarea>` + btn('Ver o último passo →'),
+    sucesso: () => `<h1>Pronto, ${esc((st.d.nome||'').split(' ')[0])}! Agora a gente vai analisar o seu negócio</h1>
+      <p>Nossa equipe vai olhar de perto:</p>
+      <ul class="lista"><li><span>Seu <b>Instagram</b>${st.d.investimento === 'Ainda não invisto' ? '' : ' e seus anúncios'}</span></li><li><span>Como você aparece no <b>Google</b></span></li><li><span>A <b>concorrência</b> na sua região</span></li><li><span>Seus <b>números</b>, pra ver onde dá pra crescer</span></li></ul>
+      <p>Confirme no WhatsApp pra receber a análise do seu negócio por lá.</p>
+      <a class="btn" id="zap" href="${linkZap(true)}" target="_blank" rel="noopener">Confirmar e receber minha análise →</a>
+      <p class="mini">Só quem confirma entra na fila de análise desta semana. ${zapTexto() ? 'Se o WhatsApp não abrir, chame no ' + zapTexto() + ' e informe o código ' + esc(st.id) + '.' : ''}</p>
+      <button class="link" id="refazer" type="button">Corrigir minhas respostas</button>`,
+    fora: () => `<h1>Ainda não é o momento ideal pra gente trabalhar junto</h1>
+      <p>Nosso acompanhamento faz mais sentido pra negócios pet com um faturamento um pouco maior, porque o investimento em anúncios precisa caber no caixa com folga. Isso não quer dizer que o seu negócio não possa crescer.</p>
+      <p>Se quiser, fale com a gente mesmo assim: podemos indicar um caminho pro seu momento.</p>
+      <a class="btn" href="${linkZap(false)}" target="_blank" rel="noopener">Falar no WhatsApp →</a>
+      <button class="link" id="refazer" type="button">Corrigir minhas respostas</button>`
+  };
+  const anterior = t => { const ps = passos(), i = ps.indexOf(t); return i > 0 ? ps[i-1] : 'inicio'; };
+
+  function ir(t){ st.tela = t; salvar(); render(); scrollTo({top:0, behavior:'auto'}); }
+  function render(){
+    if (!telas[st.tela]) st.tela = 'inicio';
+    $('erro').textContent = '';
+    const n = passos().indexOf(st.tela);
+    $('barraWrap').hidden = st.tela === 'inicio';
+    $('barra').style.width = (n < 0 ? 100 : (n / passos().length) * 100) + '%';
+    $('voltar').hidden = n < 0;
+    $('tela').innerHTML = telas[st.tela]();
+    const ok = $('ok'); if (ok) ok.onclick = avancar;
+    const r = $('resp');
+    if (r) { if (!matchMedia('(max-width:600px)').matches) r.focus(); if (r.tagName === 'INPUT') r.onkeydown = e => { if (e.key === 'Enter') avancar(); }; }
+    if (r && st.tela === 'estado') {
+      const sg = $('sug');
+      const mostra = () => { const n = norm(r.value); const l = n ? UFS.filter(([s,nm]) => norm(nm).includes(n) || s.toLowerCase() === n).sort((a,b) => norm(a[1]).indexOf(n) - norm(b[1]).indexOf(n)).slice(0,6) : [];
+        sg.innerHTML = l.map(([s,nm]) => `<button type="button" data-v="${nm}">${nm}<small>${s}</small></button>`).join('');
+        sg.classList.toggle('on', l.length > 0 && !(l.length === 1 && norm(l[0][1]) === n));
+        sg.querySelectorAll('button').forEach(b => b.onclick = () => { r.value = b.dataset.v; sg.classList.remove('on'); $('erro').textContent = ''; }); };
+      r.oninput = mostra;
+      r.onkeydown = e => { if (e.key !== 'Enter') return; const f = sg.querySelector('button'); if (sg.classList.contains('on') && f) { r.value = f.dataset.v; sg.classList.remove('on'); } else avancar(); };
+    }
+    document.querySelectorAll('.op').forEach(b => b.onclick = () => { st.d[st.tela] = b.dataset.v; salvar(); document.querySelectorAll('.op').forEach(x => x.classList.toggle('sel', x === b)); $('erro').textContent = ''; });
+    const z = $('zap'); if (z) z.onclick = () => evento('track','Contact',{content_name:'Diagnóstico pet'}, 'contact_' + st.id);
+    const rf = $('refazer'); if (rf) rf.onclick = () => ir('nome');
+  }
+  function avancar(){
+    const t = st.tela, e = m => { $('erro').textContent = m; };
+    if (t === 'inicio') { st.consent = true; salvar(); pixel(); evento('trackCustom','InicioDiagnostico',{}, 'inicio_' + st.id); return ir('nome'); }
+    let v = '';
+    const r = $('resp');
+    if (t === 'nome') { v = r.value.trim().replace(/\s+/g,' '); if (v.length < 2) return e('Digite seu nome (pode ser só o primeiro).'); }
+    else if (t === 'whatsapp') { v = r.value.replace(/\D/g,''); if (v.startsWith('55') && v.length >= 12) v = v.slice(2); if (!/^\d{10,11}$/.test(v)) return e('Digite o número com DDD (10 ou 11 dígitos).'); v = '55' + v; }
+    else if (t === 'instagram') { v = r.value.trim().replace(/^@/,''); if (!/^(?!.*\.\.)(?!.*\.$)[A-Za-z0-9._]{1,30}$/.test(v)) return e('Digite um usuário do Instagram válido, com ou sem @.'); v = '@' + v; }
+    else if (t === 'estado') { const u = achaUF(r.value); if (!u) return e('Escolha o seu estado na lista.'); v = u[1]; }
+    else if (t === 'motivacao') { v = r.value.trim(); }
+    else { v = st.d[t] || ''; if (!v) return e('Escolha uma opção para continuar.'); }
+    st.d[t] = v; salvar(); registrar(t, v);
+    if (t === 'faturamento' && CONFIG.desqualifica.includes(v)) { registrar('resultado','desqualificado'); return ir('fora'); }
+    if (t === 'motivacao') { registrar('resultado','qualificado'); evento('track','Lead',{content_name:'Diagnóstico pet', content_category: st.d.tipo}, 'lead_' + st.id); return ir('sucesso'); }
+    if (t === 'investimento' && pulaExp()) { delete st.d.experiencia; salvar(); }
+    const ps = passos(); ir(ps[ps.indexOf(t) + 1]);
+  }
+  $('voltar').onclick = () => ir(anterior(st.tela));
+  if (st.consent) pixel();
+  render(); enviar();
+}
+</script>
+</body>
+</html>
